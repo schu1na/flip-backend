@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: docker.io/library/postgres:17-alpine
+    container_name: flip-postgres-dev
+    environment:
+      POSTGRES_DB: flip_db
+      POSTGRES_USER: flip_user
+      POSTGRES_PASSWORD: flip_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - flip_pgdata:/var/lib/postgresql/data
+
+volumes:
+  flip_pgdata:
