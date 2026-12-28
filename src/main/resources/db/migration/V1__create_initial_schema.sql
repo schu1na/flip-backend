@@ -29,7 +29,7 @@ CREATE TABLE usuario (
   nome varchar NOT NULL,
   email varchar UNIQUE NOT NULL,
   senha_hash varchar NOT NULL,
-  criado_em timestamptz DEFAULT now()
+  criado_em timestamptz DEFAULT now() NOT NULL
 );
 
 CREATE TABLE conta (
@@ -37,8 +37,8 @@ CREATE TABLE conta (
   id_usuario uuid NOT NULL,
   nome varchar NOT NULL,
   tipo conta_tipo NOT NULL,
-  saldo_inicial numeric(19, 2) NOT NUL,
-  criada_em timestamptz DEFAULT now()
+  saldo_inicial numeric(19, 2) NOT NULL,
+  criada_em timestamptz DEFAULT now() NOT NULL
 );
 
 CREATE TABLE transacao (
@@ -62,9 +62,9 @@ CREATE TABLE tag (
 );
 
 CREATE TABLE transacao_tag (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  id_transacao uuid,
-  id_tag uuid
+  id_transacao uuid NOT NULL,
+  id_tag uuid NOT NULL,
+  PRIMARY KEY (id_transacao, id_tag)
 );
 
 CREATE TABLE padrao_recorrencia (

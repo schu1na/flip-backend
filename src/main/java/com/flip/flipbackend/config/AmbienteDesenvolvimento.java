@@ -1,7 +1,6 @@
 package com.flip.flipbackend.config;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
