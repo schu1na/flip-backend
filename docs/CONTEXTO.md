@@ -37,7 +37,7 @@
 ## Estado Atual
 
 - [x] Issue #1: Configurar ambiente local com Docker/Podman Compose, Spring Profiles (`dev`) e dependências base no `pom.xml`.
-- [ ] Issue #3: Configurar Flyway e modelar entidades JPA, Enums e repositórios base.
+- [x] Issue #3: Configurar Flyway e modelar entidades JPA, Enums e repositórios base.
 - [ ] Issue #9: Configurar tratamento global de erros (`ProblemDetail`), Swagger/OpenAPI e CORS.
 - [ ] Issue #5: Implementar CRUD de Contas (Carteiras).
 - [ ] Issue #6: Implementar CRUD de Tags e Transações com filtro por período.
