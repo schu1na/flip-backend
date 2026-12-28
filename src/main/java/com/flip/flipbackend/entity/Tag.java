@@ -1,6 +1,7 @@
 package com.flip.flipbackend.entity;
 
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 import jakarta.persistence.Column;
@@ -32,42 +33,57 @@ public class Tag {
     @Column(name = "descricao", length = 255)
     private String descricao;
 
-    @Column(name = "cor_hex", length = 7)
+    @Column(name = "cor_hex", length = 7, nullable = false)
     private String cor;
 
     @ManyToMany(mappedBy = "tags", fetch = FetchType.LAZY)
-    private List<Transacao> transacoes;
+    private Set<Transacao> transacoes = new HashSet<Transacao>();
     
     public UUID getId() {
         return id;
     }
+
     public void setId(UUID id) {
         this.id = id;
     }
+
     public Usuario getUsuario() {
         return usuario;
     }
+
     public void setUsuario(Usuario usuario) {
         this.usuario = usuario;
     }
+
     public String getNome() {
         return nome;
     }
+    
     public void setNome(String nome) {
         this.nome = nome;
     }
+
     public String getDescricao() {
         return descricao;
     }
+
     public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
+
     public String getCor() {
         return cor;
     }
+    
     public void setCor(String cor) {
         this.cor = cor;
     }
 
-    
+    public Set<Transacao> getTransacoes() {
+        return transacoes;
+    }
+
+    public void setTransacoes(Set<Transacao> transacoes) {
+        this.transacoes = transacoes;
+    }
 }

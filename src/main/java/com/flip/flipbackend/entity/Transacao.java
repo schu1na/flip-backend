@@ -2,10 +2,12 @@ package com.flip.flipbackend.entity;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
-import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -61,7 +63,6 @@ public class Transacao {
     private String descricao;
 
     @Column(name = "data_transacao", nullable = false)
-    @CreationTimestamp
     private OffsetDateTime dataTransacao;
 
     @ManyToMany
@@ -70,7 +71,7 @@ public class Transacao {
         joinColumns = @JoinColumn(name = "id_transacao"),
         inverseJoinColumns = @JoinColumn(name = "id_tag")
     )
-    private List<Tag> tags;
+    private Set<Tag> tags = new HashSet<Tag>();
 
     public UUID getId() {
         return id;
@@ -144,11 +145,11 @@ public class Transacao {
         this.dataTransacao = dataTransacao;
     }
 
-    public List<Tag> getTags() {
+    public Set<Tag> getTags() {
         return tags;
     }
 
-    public void setTags(List<Tag> tags) {
+    public void setTags(Set<Tag> tags) {
         this.tags = tags;
     }
 }
