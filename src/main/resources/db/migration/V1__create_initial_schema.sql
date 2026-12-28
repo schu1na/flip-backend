@@ -7,7 +7,8 @@ CREATE TYPE conta_tipo AS ENUM (
 CREATE TYPE transacao_tipo AS ENUM (
   'RECEITA',
   'DESPESA',
-  'TRANSFERENCIA'
+  'TRANSFERENCIA_ENTRADA',
+  'TRANSFERENCIA_SAIDA'
 );
 
 CREATE TYPE transacao_status AS ENUM (
@@ -33,31 +34,31 @@ CREATE TABLE usuario (
 
 CREATE TABLE conta (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  id_usuario uuid,
-  nome varchar,
-  tipo conta_tipo,
-  saldo_inicial numeric(19, 2),
+  id_usuario uuid NOT NULL,
+  nome varchar NOT NULL,
+  tipo conta_tipo NOT NULL,
+  saldo_inicial numeric(19, 2) NOT NUL,
   criada_em timestamptz DEFAULT now()
 );
 
 CREATE TABLE transacao (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  id_conta uuid,
+  id_conta uuid NOT NULL,
   id_padrao_recorrencia uuid,
-  id_transferencia uuid,
-  valor numeric(19, 2),
-  tipo transacao_tipo,
-  status transacao_status,
+  id_transferencia uuid ,
+  valor numeric(19, 2) NOT NULL,
+  tipo transacao_tipo NOT NULL,
+  status transacao_status NOT NULL,
   descricao varchar,
-  data_transacao timestamptz
+  data_transacao timestamptz NOT NULL
 );
 
 CREATE TABLE tag (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  id_usuario uuid,
-  nome varchar,
+  id_usuario uuid NOT NULL,
+  nome varchar NOT NULL,
   descricao varchar,
-  cor_hex varchar
+  cor_hex varchar(7) NOT NULL
 );
 
 CREATE TABLE transacao_tag (
