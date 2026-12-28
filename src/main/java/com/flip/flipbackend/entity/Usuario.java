@@ -1,6 +1,7 @@
 package com.flip.flipbackend.entity;
 
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -37,10 +38,10 @@ public class Usuario {
     private OffsetDateTime criadoEm;
 
     @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Conta> contas;
+    private List<Conta> contas = new ArrayList<Conta>();
 
     @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Tag> tags;
+    private List<Tag> tags = new ArrayList<Tag>();
 
     public UUID getId() {
         return id;

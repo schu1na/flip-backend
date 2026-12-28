@@ -3,7 +3,8 @@ package com.flip.flipbackend.entity.enums;
 public enum TransacaoTipo {
     RECEITA("RECEITA"),
     DESPESA("DESPESA"),
-    TRANSFERENCIA("TRANSFERENCIA");
+    TRANSFERENCIA_ENTRADA("TRANSFERENCIA_ENTRADA"),
+    TRANSFERENCIA_SAIDA("TRANSFERENCIA_SAIDA");
 
     private final String tipo;
 

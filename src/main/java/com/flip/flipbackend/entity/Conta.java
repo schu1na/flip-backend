@@ -2,6 +2,7 @@ package com.flip.flipbackend.entity;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -53,7 +54,7 @@ public class Conta {
     private OffsetDateTime criadaEm;
 
     @OneToMany(mappedBy = "conta", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Transacao> transacoes;
+    private List<Transacao> transacoes = new ArrayList<Transacao>();
 
     public UUID getId() {
         return id;
