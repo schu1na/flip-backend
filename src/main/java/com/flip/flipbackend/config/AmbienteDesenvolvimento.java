@@ -38,7 +38,7 @@ public class AmbienteDesenvolvimento implements CommandLineRunner{
             usuarioRepository.save(usuario);
         }
 
-        Optional<List<Tag>> tagsUsuarioDesenvolvimento = tagRepository.findByUsuario(usuarioDesenvolvimento.get().getId());
+        List<Tag> tagsUsuarioDesenvolvimento = tagRepository.findByUsuarioId(usuarioDesenvolvimento.get().getId());
 
         if(tagsUsuarioDesenvolvimento.isEmpty()){
             Tag tag1 = new Tag();
