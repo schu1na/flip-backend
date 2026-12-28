@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.UUID;
 
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import com.flip.flipbackend.entity.enums.ContaTipo;
 
@@ -38,16 +40,17 @@ public class Conta {
     @Column(name = "nome", nullable = false)
     private String nome;
     
-    @Column(name = "conta_tipo", nullable = false)
+    @Column(name = "tipo", nullable = false)
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private ContaTipo contaTipo;
     
     @Column(name = "saldo_inicial", nullable = false, precision = 19, scale = 2)
     private BigDecimal saldoInicial;
     
-    @Column(name = "criado_em", nullable = false)
+    @Column(name = "criada_em", nullable = false)
     @CreationTimestamp
-    private OffsetDateTime criadoEm;
+    private OffsetDateTime criadaEm;
 
     @OneToMany(mappedBy = "conta", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Transacao> transacoes;
@@ -82,11 +85,11 @@ public class Conta {
     public void setSaldoInicial(BigDecimal saldoInicial) {
         this.saldoInicial = saldoInicial;
     }
-    public OffsetDateTime getCriadoEm() {
-        return criadoEm;
+    public OffsetDateTime getCriadaEm() {
+        return criadaEm;
     }
-    public void setCriadoEm(OffsetDateTime criadoEm) {
-        this.criadoEm = criadoEm;
+    public void setCriadaEm(OffsetDateTime criadaEm) {
+        this.criadaEm = criadaEm;
     }
 
     public List<Transacao> getTransacoes() {

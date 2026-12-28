@@ -10,7 +10,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -33,15 +32,10 @@ public class Tag {
     @Column(name = "descricao", length = 255)
     private String descricao;
 
-    @Column(name = "cor", length = 7)
+    @Column(name = "cor_hex", length = 7)
     private String cor;
 
     @ManyToMany(mappedBy = "tags", fetch = FetchType.LAZY)
-    @JoinTable(
-        name = "transacao_tag",
-        joinColumns = @JoinColumn(name = "id_tag"),
-        inverseJoinColumns = @JoinColumn(name = "id_transacao")
-    )
     private List<Transacao> transacoes;
     
     public UUID getId() {

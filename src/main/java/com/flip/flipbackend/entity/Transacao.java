@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.UUID;
 
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import com.flip.flipbackend.entity.enums.TransacaoStatus;
 import com.flip.flipbackend.entity.enums.TransacaoTipo;
@@ -47,10 +49,12 @@ public class Transacao {
 
     @Column(name = "tipo", nullable = false)
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private TransacaoTipo tipo;
 
     @Column(name = "status", nullable = false)
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     private TransacaoStatus status;
 
     @Column(name = "descricao", length = 255)
@@ -60,7 +64,7 @@ public class Transacao {
     @CreationTimestamp
     private OffsetDateTime dataTransacao;
 
-    @ManyToMany(mappedBy = "transacoes", fetch = FetchType.LAZY)
+    @ManyToMany
     @JoinTable(
         name = "transacao_tag",
         joinColumns = @JoinColumn(name = "id_transacao"),
