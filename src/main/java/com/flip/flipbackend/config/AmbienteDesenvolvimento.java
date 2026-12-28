@@ -28,38 +28,38 @@ public class AmbienteDesenvolvimento implements CommandLineRunner{
     @Override
     public void run(String... args) throws Exception {
         
-        Optional<Usuario> usuarioDesenvolvimento = usuarioRepository.findByEmail("flipDev@flip.com");
+        Usuario usuario = usuarioRepository.findByEmail("flipDev@flip.com")
+            .orElseGet(() -> {
+                Usuario novoUsuario = new Usuario();
+                novoUsuario.setNome("Flip Dev");
+                novoUsuario.setEmail("flipDev@flip.com");
+                novoUsuario.setSenha("flipDev123");
 
-        if(usuarioDesenvolvimento.isEmpty()){
-            Usuario usuario = new Usuario();
-            usuario.setNome("Flip Dev");
-            usuario.setEmail("flipDev@flip.com");
-            usuario.setSenha("flipDev123");
-            usuarioRepository.save(usuario);
-        }
+                return usuarioRepository.save(novoUsuario);
+            });
 
-        List<Tag> tagsUsuarioDesenvolvimento = tagRepository.findByUsuarioId(usuarioDesenvolvimento.get().getId());
+        List<Tag> tagsUsuario = tagRepository.findByUsuarioId(usuario.getId());
 
-        if(tagsUsuarioDesenvolvimento.isEmpty()){
+        if(tagsUsuario.isEmpty()){
             Tag tag1 = new Tag();
             tag1.setNome("Alimentacao");
             tag1.setDescricao("Alimentacao");
             tag1.setCor("#FF0000");
-            tag1.setUsuario(usuarioDesenvolvimento.get());
+            tag1.setUsuario(usuario);
             tagRepository.save(tag1);
 
             Tag tag2 = new Tag();
             tag2.setNome("Transporte");
             tag2.setDescricao("Transporte");
             tag2.setCor("#00FF00");
-            tag2.setUsuario(usuarioDesenvolvimento.get());
+            tag2.setUsuario(usuario);
             tagRepository.save(tag2);
 
             Tag tag3 = new Tag();
             tag3.setNome("Saude");
             tag3.setDescricao("Saude");
             tag3.setCor("#0000FF");
-            tag3.setUsuario(usuarioDesenvolvimento.get());
+            tag3.setUsuario(usuario);
             tagRepository.save(tag3);
         }
     }
