@@ -3,6 +3,7 @@
 ## Decisões Arquiteturais
 
 ### Stack e Infraestrutura
+
 - **Stack:** Java 25, Spring Boot 4.1.2, Maven, Spring Web, Spring Data JPA/Hibernate, Bean Validation e PostgreSQL 17.
 - **Banco local:** PostgreSQL via `podman compose up -d` (ou `docker compose up -d`).
 - **Migrations:** **Flyway** desde a v0.1 (`src/main/resources/db/migration/V1__...sql`), com Hibernate configurado para `ddl-auto: validate`.
@@ -11,6 +12,7 @@
 - **Testes:** JUnit + Mockito para regras de negócio e testes de integração ao longo da evolução.
 
 ### Convenções de Código e Estrutura
+
 - **Organização de pacotes (por camada técnica):** `controller`, `service`, `repository`, `entity`, `dto`, `exception`, `config`.
 - **Sem Lombok e sem MapStruct:** mapeamento manual entre entidades e DTOs para clareza e aprendizado.
 - **DTOs:** utilizar Java `record`.
@@ -21,6 +23,7 @@
   - Enums: persistidos como string (`@Enumerated(EnumType.STRING)`).
 
 ### Regras de Domínio (v0.1 vs Evolução)
+
 - **Usuários e Autenticação:** tabela `usuario` já contém `email` (único), `senha_hash` e `criado_em`, mas a **v0.1** opera com usuário padrão (seed em `dev`, sem login). Spring Security + JWT entram na **v0.2**.
 - **Contas (`ContaTipo`):** `CONTA_CORRENTE`, `DINHEIRO_FISICO`, `CARTAO_CREDITO`. Na v0.1 o cartão funciona como conta simples; fatura detalhada, fechamento e parcelamento ficam para **v0.2/v0.3**.
 - **Transações (`TransacaoTipo` e `TransacaoStatus`):**
@@ -32,12 +35,13 @@
 - **Recorrência (`PadraoRecorrencia`):** adiada para depois que a base CRUD (Contas, Tags e Transações) estiver consolidada.
 
 ### Padrão de Issues (GitHub)
+
 - Prefixo no título (`[Feat]`, `[Fix]`, `[Chore]`) e labels combinando tipo (`feat`, `fix`, `chore`) + contexto (`backend`, `database`, `infra`, `docs`).
 
 ## Estado Atual
 
 - [x] Issue #1: Configurar ambiente local com Docker/Podman Compose, Spring Profiles (`dev`) e dependências base no `pom.xml`.
 - [x] Issue #3: Configurar Flyway e modelar entidades JPA, Enums e repositórios base.
-- [ ] Issue #9: Configurar tratamento global de erros (`ProblemDetail`), Swagger/OpenAPI e CORS.
+- [x] Issue #9: Configurar tratamento global de erros (`ProblemDetail`), Swagger/OpenAPI e CORS.
 - [ ] Issue #5: Implementar CRUD de Contas (Carteiras).
 - [ ] Issue #6: Implementar CRUD de Tags e Transações com filtro por período.
