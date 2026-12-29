@@ -52,6 +52,14 @@ class GlobalExceptionHandlerTest {
             .andExpect(jsonPath("$.erros.nome").exists());
     }
 
+    @Test
+    void deveRetornarRuntimeExceptionComMensagemGenerica() throws Exception {
+        mockMvc.perform(get("/test/runtime-exception"))
+            .andExpect(status().isInternalServerError())
+            .andExpect(content().contentType("application/problem+json"))
+            .andExpect(jsonPath("$.detail").value("Ocorreu um erro inesperado. Por favor, tente novamente mais tarde."));
+    }
+
     record DummyRequest(@NotBlank(message = "Nome é obrigatório") String nome) {}
 
     @RestController
@@ -60,6 +68,12 @@ class GlobalExceptionHandlerTest {
         @GetMapping("/test/recurso-nao-encontrado")
         void notFound() {
             throw new RecursoNaoEncontradoException("Conta não encontrada");
+        }
+        
+
+        @GetMapping("/test/runtime-exception")
+        void runtimeException() {
+            throw new RuntimeException("Mensagem com informações sensíveis que não deve ser exposta ao cliente.");
         }
 
         @PostMapping("/test/campos-invalidos")
